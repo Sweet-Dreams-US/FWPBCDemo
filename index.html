@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FWPBC — Rescue. Advocate. Love. | Fort Wayne Pit Bull Coalition</title>
+  <meta name="description" content="Fort Wayne Pit Bull Coalition — Northern Indiana's pit bull rescue and advocacy organization. Adopt, foster, volunteer, or donate today." />
+  <meta property="og:title" content="FWPBC — Every Dog Deserves a Chance" />
+  <meta property="og:description" content="Rescuing and advocating for Pit Bull type dogs in Northern Indiana since 2016." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,600;1,700&family=Cormorant+Garamond:ital,wght@1,400;1,500;1,600&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── RESET ───────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #080808;
+      --bg-card:     #111111;
+      --bg-card-2:   #161616;
+      --border:      #1e1e1e;
+      --border-2:    #282828;
+      --cream:       #ede5da;
+      --cream-60:    rgba(237,229,218,0.60);
+      --cream-30:    rgba(237,229,218,0.30);
+      --cream-15:    rgba(237,229,218,0.15);
+      --orange:      #EE610E;
+      --orange-15:   rgba(238,97,14,0.15);
+      --orange-08:   rgba(238,97,14,0.08);
+      --blue:        #116dff;
+      --fh:          'Barlow Condensed', sans-serif;
+      --fs:          'Cormorant Garamond', serif;
+      --fb:          'Barlow', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--fb);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 2px; }
+
+    /* ── UTILITY ─────────────────────────────────────────────────── */
+    .label {
+      font-family: var(--fb);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--orange);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .label::before {
+      content: '';
+      width: 2rem; height: 2px;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+    .h-giant {
+      font-family: var(--fh);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+    }
+    .h-serif {
+      font-family: var(--fs);
+      font-style: italic;
+      font-weight: 500;
+      line-height: 0.95;
+      color: var(--cream);
+    }
+    .h-orange { color: var(--orange); }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--fb);
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 1rem 2rem;
+      background: var(--orange); color: white;
+      border: 1px solid var(--orange);
+      cursor: pointer;
+      transition: background 0.25s, color 0.25s;
+    }
+    .btn-primary:hover { background: transparent; color: var(--orange); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--fb);
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 1rem 2rem;
+      background: transparent; color: var(--cream);
+      border: 1px solid var(--cream-30);
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s;
+    }
+    .btn-outline:hover { border-color: var(--cream); color: var(--cream); }
+
+    /* ── URGENCY STRIP ───────────────────────────────────────────── */
+    #urgency-strip {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 101;
+      height: 38px; background: var(--orange);
+      display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+      font-family: var(--fb); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: white;
+      padding: 0 1rem;
+    }
+    #urgency-strip.hidden { display: none; }
+    #urgency-strip a {
+      color: white; text-decoration: underline; text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+    #urgency-strip-close {
+      position: absolute; right: 1rem;
+      background: none; border: none; color: white;
+      font-size: 1rem; cursor: pointer; opacity: 0.7; line-height: 1;
+      padding: 0 0.25rem;
+    }
+    #urgency-strip-close:hover { opacity: 1; }
+
+    /* ── NAV ─────────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 38px; left: 0; right: 0; z-index: 100;
+      height: 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2.5rem;
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s, border-color 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(8,8,8,0.94);
+      border-color: var(--border);
+      backdrop-filter: blur(14px);
+    }
+    .nav-logo {
+      font-family: var(--fh); font-weight: 900; font-size: 1.45rem;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .nav-logo .tag {
+      background: var(--orange); color: white;
+      font-family: var(--fb); font-size: 0.6rem; font-weight: 700;
+      letter-spacing: 0.1em; padding: 2px 6px; border-radius: 2px;
+    }
+    .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--cream-60);
+      transition: color 0.2s;
+      position: relative; padding-bottom: 3px;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--cream); }
+    .nav-links a.active::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--orange);
+    }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: pointer; padding: 4px;
+    }
+    .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); transition: all 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; background: var(--bg);
+      z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: var(--fh); font-weight: 900;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      text-transform: uppercase; letter-spacing: -0.02em;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--orange); }
+
+    /* ── HERO ─────────────────────────────────────────────────────── */
+    #hero {
+      position: relative; min-height: 100svh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 3rem 4.5rem; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        url('https://images.unsplash.com/photo-1620001791251-3c3177337334?auto=format&fit=crop&w=1920&q=80')
+        center 30% / cover no-repeat,
+        linear-gradient(135deg, #1a0600 0%, #0a0a0a 60%, #000d1a 100%);
+      filter: grayscale(15%) brightness(0.55);
+    }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,8,8,0.25) 0%,
+        rgba(8,8,8,0.05) 35%,
+        rgba(8,8,8,0.55) 70%,
+        rgba(8,8,8,0.97) 100%
+      );
+    }
+    .hero-content { position: relative; z-index: 2; }
+    .hero-eyebrow { margin-bottom: 1.5rem; }
+    .hero-headline { margin-bottom: 2.5rem; }
+    .hero-headline span { display: block; font-size: clamp(5.5rem, 14vw, 13.5rem); }
+    .hero-bottom {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap;
+    }
+    .hero-sub {
+      max-width: 28rem; font-size: 1rem; color: var(--cream-60); line-height: 1.75;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cream-30);
+    }
+    .hero-scroll-bar {
+      width: 1px; height: 3.5rem;
+      background: linear-gradient(to bottom, var(--cream-60), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.35; } 50% { opacity: 1; }
+    }
+
+    /* ── MARQUEE ──────────────────────────────────────────────────── */
+    .marquee-wrap {
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: var(--bg-card); overflow: hidden; padding: 0.9rem 0;
+    }
+    .marquee-track {
+      display: flex; width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    .marquee-item {
+      font-family: var(--fh); font-weight: 900; font-size: 1.35rem;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      white-space: nowrap; padding: 0 2rem;
+      display: flex; align-items: center; gap: 2rem;
+    }
+    .marquee-item .sep { color: var(--orange); font-size: 0.9rem; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── SECTIONS ─────────────────────────────────────────────────── */
+    section { padding: 8rem 3rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ── MISSION ─────────────────────────────────────────────────── */
+    #mission { background: var(--bg); position: relative; overflow: hidden; }
+    .mission-photo {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 42%;
+    }
+    .mission-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(25%) brightness(0.45);
+    }
+    .mission-photo::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--bg) 0%, rgba(8,8,8,0.0) 100%);
+    }
+    .mission-content { position: relative; z-index: 2; max-width: 55%; }
+    .mission-hl { margin: 1.5rem 0 2.5rem; }
+    .mission-hl span { display: block; }
+    .mission-hl .h-giant { font-size: clamp(4rem, 8vw, 8.5rem); }
+    .mission-hl .h-serif { font-size: clamp(3.5rem, 7vw, 7.5rem); }
+    .mission-body {
+      max-width: 36rem; font-size: 1rem; color: var(--cream-60);
+      line-height: 1.85; margin-bottom: 3rem;
+    }
+    .mission-stats { display: flex; gap: 3.5rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .mstat .n {
+      font-family: var(--fh); font-weight: 900;
+      font-size: 3.8rem; color: var(--orange); line-height: 1;
+    }
+    .mstat .l {
+      font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--cream-60); margin-top: 0.3rem;
+    }
+
+    /* ── PILLARS ─────────────────────────────────────────────────── */
+    #pillars { background: var(--bg); padding-top: 2rem; }
+    .pillars-top {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 2rem; flex-wrap: wrap; margin-bottom: 4rem;
+    }
+    .pillars-hl span { display: block; }
+    .pillars-hl .h-giant { font-size: clamp(3.5rem, 7vw, 7rem); }
+    .pillars-hl .h-serif { font-size: clamp(3rem, 6vw, 6rem); }
+    .pillars-index {
+      font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--cream-60); display: flex; flex-direction: column;
+      gap: 0.6rem; align-items: flex-end; padding-top: 0.75rem;
+    }
+    .pillars-index span { display: flex; align-items: center; gap: 0.5rem; }
+    .pillars-index .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border-2); }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .pillar {
+      background: var(--bg); overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer;
+    }
+    .pillar-img {
+      width: 100%; aspect-ratio: 4/3; overflow: hidden; position: relative;
+    }
+    .pillar-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(20%) brightness(0.6);
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+    .pillar:hover .pillar-img img { transform: scale(1.06); filter: grayscale(0%) brightness(0.65); }
+    .pillar-num {
+      position: absolute; top: 1rem; right: 1rem;
+      font-family: var(--fh); font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; color: var(--cream); opacity: 0.55;
+    }
+    .pillar-body {
+      padding: 2rem; flex: 1; display: flex; flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+    .pillar-title {
+      font-family: var(--fh); font-weight: 900;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      text-transform: uppercase; letter-spacing: -0.01em;
+      line-height: 0.95; margin-bottom: 1rem;
+    }
+    .pillar-title .acc { color: var(--orange); }
+    .pillar-desc { font-size: 0.88rem; color: var(--cream-60); line-height: 1.8; margin-bottom: 1.5rem; flex: 1; }
+    .pillar-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .pillar-list li {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--cream-60);
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .pillar-list li::before { content: '+'; color: var(--orange); flex-shrink: 0; margin-top: -1px; }
+
+    /* ── STATS ─────────────────────────────────────────────────── */
+    #stats {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      padding: 5rem 3rem;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .stat-cell {
+      background: var(--bg-card); padding: 3.5rem 2rem;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .stat-cell::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--orange); transform: scaleX(0); transform-origin: left;
+      transition: transform 0.9s ease;
+    }
+    .stat-cell.fired::after { transform: scaleX(1); }
+    .stat-n {
+      font-family: var(--fh); font-weight: 900;
+      font-size: clamp(3.5rem, 5.5vw, 6rem);
+      color: var(--orange); line-height: 1;
+      display: flex; align-items: baseline; gap: 0.08em; margin-bottom: 0.5rem;
+    }
+    .stat-n .sfx { font-size: 0.65em; color: var(--cream-60); }
+    .stat-lbl { font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cream-60); }
+
+    /* ── IMPACT QUOTES ────────────────────────────────────────── */
+    #stories {
+      background: var(--bg); border-top: 1px solid var(--border);
+      padding: 6rem 3rem;
+    }
+    .stories-hl { text-align: center; margin-bottom: 4rem; }
+    .stories-hl .h-giant { font-size: clamp(3rem, 6vw, 6rem); }
+    .stories-hl .h-serif { font-size: clamp(2.5rem, 5vw, 5rem); }
+    .quotes-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+    }
+    .quote-card {
+      background: var(--bg-card); padding: 2.5rem;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .quote-mark {
+      font-family: var(--fs); font-size: 4rem; line-height: 1;
+      color: var(--orange); display: block; margin-bottom: -0.75rem;
+    }
+    .quote-text {
+      font-family: var(--fs); font-style: italic;
+      font-size: 1.2rem; line-height: 1.6; color: var(--cream);
+    }
+    .quote-by {
+      font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--orange); margin-top: auto;
+    }
+    .quote-dog {
+      font-size: 0.72rem; color: var(--cream-60);
+      border-top: 1px solid var(--border); padding-top: 1rem;
+    }
+
+    /* ── DOGS ─────────────────────────────────────────────────── */
+    #dogs { background: var(--bg); border-top: 1px solid var(--border); }
+    .dogs-header { margin-bottom: 4rem; }
+    .dogs-header .h-giant { font-size: clamp(4rem, 8vw, 8rem); display: block; }
+    .dogs-header .h-serif { font-size: clamp(3.5rem, 7vw, 7rem); display: block; }
+    .dogs-meta {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem; margin-top: 2rem;
+    }
+    .dogs-meta p { font-size: 0.88rem; color: var(--cream-60); max-width: 28rem; line-height: 1.75; }
+    .dogs-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: var(--border); margin-bottom: 3rem;
+    }
+    .dog-card {
+      background: var(--bg); overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.3s, background 0.3s;
+    }
+    .dog-card:hover { transform: translateY(-4px); background: var(--bg-card-2); }
+    .dog-img-wrap {
+      width: 100%; aspect-ratio: 3/4; overflow: hidden; position: relative;
+    }
+    .dog-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: grayscale(15%) brightness(0.78);
+      transition: transform 0.5s ease;
+    }
+    .dog-card:hover .dog-img-wrap img { transform: scale(1.06); }
+    .dog-age-tag {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      background: var(--orange); color: white;
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 3px 8px; border-radius: 2px;
+    }
+    .dog-available {
+      position: absolute; top: 0.85rem; right: 0.85rem;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: #00c853;
+      box-shadow: 0 0 0 2px rgba(0,200,83,0.2);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%,100% { box-shadow: 0 0 0 2px rgba(0,200,83,0.15); }
+      50% { box-shadow: 0 0 0 5px rgba(0,200,83,0.3); }
+    }
+    .dog-info { padding: 1.4rem; border-top: 1px solid var(--border); }
+    .dog-name {
+      font-family: var(--fh); font-weight: 900; font-size: 1.7rem;
+      text-transform: uppercase; letter-spacing: -0.01em; line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .dog-breed { font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange); margin-bottom: 0.75rem; }
+    .dog-desc {
+      font-size: 0.8rem; color: var(--cream-60); line-height: 1.65; margin-bottom: 1rem;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .dog-cta {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--orange);
+      display: flex; align-items: center; gap: 0.4rem;
+      transition: gap 0.2s;
+    }
+    .dog-card:hover .dog-cta { gap: 0.7rem; }
+    .dogs-footer { text-align: center; }
+
+    /* ── INVOLVEMENT ──────────────────────────────────────────── */
+    #involve { background: var(--bg-card); border-top: 1px solid var(--border); }
+    .involve-top { margin-bottom: 4rem; }
+    .involve-top .h-giant { font-size: clamp(3.5rem, 7vw, 7rem); display: block; }
+    .involve-top .h-serif { font-size: clamp(3rem, 6vw, 6rem); display: block; }
+    .involve-sub {
+      max-width: 34rem; font-size: 0.95rem; color: var(--cream-60);
+      margin-top: 1.5rem; line-height: 1.8;
+    }
+    .tiers-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border-2);
+    }
+    .tier {
+      background: var(--bg-card); padding: 3rem 2.5rem;
+      display: flex; flex-direction: column; position: relative;
+      transition: background 0.3s;
+    }
+    .tier:hover { background: var(--bg-card-2); }
+    .tier.featured {
+      background: var(--bg-card-2);
+      outline: 1px solid var(--orange);
+      outline-offset: -1px;
+    }
+    .tier-flag {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--orange); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tier-flag .badge {
+      background: var(--orange); color: white;
+      font-size: 0.58rem; padding: 1px 7px; border-radius: 2px;
+    }
+    .tier-name {
+      font-family: var(--fh); font-weight: 900; font-size: 2.8rem;
+      text-transform: uppercase; letter-spacing: -0.01em;
+      line-height: 0.95; margin-bottom: 1rem;
+    }
+    .tier-ask {
+      font-family: var(--fh); font-weight: 900;
+      font-size: 2.4rem; color: var(--orange); line-height: 1; margin-bottom: 0.25rem;
+    }
+    .tier-ask .unit { font-size: 1rem; color: var(--cream-60); font-weight: 400; font-family: var(--fb); }
+    .tier-pitch {
+      font-size: 0.82rem; color: var(--cream-60); line-height: 1.75;
+      padding-bottom: 2rem; margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tier-list {
+      list-style: none; display: flex; flex-direction: column;
+      gap: 0.75rem; flex: 1; margin-bottom: 2.5rem;
+    }
+    .tier-list li {
+      font-size: 0.82rem; color: var(--cream-60);
+      display: flex; align-items: flex-start; gap: 0.6rem;
+    }
+    .tier-list li::before { content: '+'; color: var(--orange); flex-shrink: 0; }
+
+    /* ── EVENTS ──────────────────────────────────────────────── */
+    #events { background: var(--bg); border-top: 1px solid var(--border); }
+    .events-hl { margin-bottom: 3.5rem; }
+    .events-hl .h-giant { font-size: clamp(3rem, 6vw, 6rem); display: block; }
+    .events-hl .h-serif { font-size: clamp(2.5rem, 5vw, 5rem); display: block; }
+    .events-layout {
+      display: grid; grid-template-columns: 1.3fr 1fr;
+      gap: 1px; background: var(--border);
+    }
+    .event-hero {
+      background: var(--bg-card); min-height: 520px;
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 2.5rem;
+    }
+    .event-hero-bg {
+      position: absolute; inset: 0;
+      background:
+        url('https://images.unsplash.com/photo-1560293918-933257f9febe?auto=format&fit=crop&w=1200&q=80')
+        center / cover no-repeat,
+        linear-gradient(135deg, #1a0800, #0a0a0a);
+      filter: grayscale(20%) brightness(0.38);
+    }
+    .event-hero-fade {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.97) 40%, transparent 100%);
+    }
+    .event-hero-content { position: relative; z-index: 2; }
+    .event-tag {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      background: var(--orange); color: white; padding: 3px 10px;
+      display: inline-block; margin-bottom: 1rem;
+    }
+    .event-hero-title {
+      font-family: var(--fh); font-weight: 900; font-size: 2.6rem;
+      text-transform: uppercase; letter-spacing: -0.01em;
+      line-height: 1; margin-bottom: 0.75rem;
+    }
+    .event-hero-meta {
+      font-size: 0.72rem; color: var(--cream-60); letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .event-hero-desc {
+      font-size: 0.85rem; color: var(--cream-60); line-height: 1.75;
+      max-width: 28rem; margin-bottom: 1.75rem;
+    }
+    .event-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .event-list {
+      display: flex; flex-direction: column;
+      gap: 1px; background: var(--border);
+    }
+    .event-item {
+      background: var(--bg-card); padding: 2rem 2rem;
+      display: flex; flex-direction: column; gap: 0.4rem; flex: 1;
+      transition: background 0.2s;
+    }
+    .event-item:hover { background: var(--bg-card-2); }
+    .event-date {
+      font-family: var(--fh); font-weight: 900; font-size: 2rem;
+      color: var(--orange); line-height: 1;
+    }
+    .event-name {
+      font-family: var(--fh); font-weight: 700; font-size: 1.1rem;
+      text-transform: uppercase; letter-spacing: 0.02em;
+    }
+    .event-where { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cream-60); }
+
+    /* ── URGENCY CTA ─────────────────────────────────────────── */
+    #cta {
+      background: var(--bg);
+      border-top: 2px solid var(--orange);
+      padding: 10rem 3rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    #cta::before {
+      content: ''; position: absolute; bottom: -20%; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 700px;
+      background: radial-gradient(ellipse, rgba(238,97,14,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 2; }
+    .cta-hl { margin: 1.5rem 0 2rem; }
+    .cta-hl span { display: block; }
+    .cta-hl .h-giant { font-size: clamp(5rem, 12vw, 12rem); }
+    .cta-hl .h-serif { font-size: clamp(4rem, 10vw, 10rem); }
+    .cta-body {
+      max-width: 34rem; margin: 0 auto 3rem;
+      font-size: 1rem; color: var(--cream-60); line-height: 1.8;
+    }
+    .cta-btns { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
+    .cta-note {
+      margin-top: 2rem; font-size: 0.68rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--cream-15);
+    }
+    .cta-note .o { color: var(--orange); }
+
+    /* ── FOOTER ─────────────────────────────────────────────── */
+    footer {
+      background: var(--bg-card); border-top: 1px solid var(--border);
+      padding: 5rem 3rem 3rem;
+    }
+    .footer-cols {
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 4rem; padding-bottom: 4rem;
+      border-bottom: 1px solid var(--border); margin-bottom: 2.5rem;
+    }
+    .footer-brand-name {
+      font-family: var(--fh); font-weight: 900; font-size: 3rem;
+      text-transform: uppercase; letter-spacing: -0.02em; line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .footer-brand-name .dot { color: var(--orange); }
+    .footer-tagline { font-size: 0.82rem; color: var(--cream-60); line-height: 1.75; margin-bottom: 1.5rem; }
+    .footer-col-title {
+      font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--cream-60); margin-bottom: 1.5rem;
+    }
+    .footer-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .footer-list a { font-size: 0.88rem; color: var(--cream-60); transition: color 0.2s; }
+    .footer-list a:hover { color: var(--orange); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-copy {
+      font-size: 0.68rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--cream-30);
+    }
+    .footer-copy a { color: var(--orange); transition: opacity 0.2s; }
+    .footer-copy a:hover { opacity: 0.8; }
+
+    /* ── FADE-IN ────────────────────────────────────────────── */
+    .fu {
+      opacity: 0; transform: translateY(36px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .fu.on { opacity: 1; transform: translateY(0); }
+    .fu:nth-child(2) { transition-delay: 0.1s; }
+    .fu:nth-child(3) { transition-delay: 0.2s; }
+    .fu:nth-child(4) { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .dogs-grid  { grid-template-columns: repeat(2, 1fr); }
+      .mission-photo { display: none; }
+      .mission-content { max-width: 100%; }
+      .events-layout { grid-template-columns: 1fr; }
+      .footer-cols { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 5rem 1.5rem; }
+      #hero { padding: 0 1.5rem 3rem; }
+      .nav-links, nav > .btn-primary { display: none; }
+      .nav-hamburger { display: flex; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .tiers-grid   { grid-template-columns: 1fr; }
+      .dogs-grid    { grid-template-columns: repeat(2, 1fr); }
+      .quotes-grid  { grid-template-columns: 1fr; }
+      .hero-bottom  { flex-direction: column; align-items: flex-start; }
+      .pillars-top  { flex-direction: column; }
+      .footer-cols  { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 480px) {
+      .dogs-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-ctas  { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── URGENCY STRIP ────────────────────────────────────────── -->
+  <div id="urgency-strip">
+    <span>🐾 47 dogs need foster homes right now in Fort Wayne</span>
+    <a href="#involve">Open your home — it's free →</a>
+    <button id="urgency-strip-close" aria-label="Dismiss">✕</button>
+  </div>
+
+  <!-- ── NAV ───────────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">FWPBC <span class="tag">FW</span></a>
+    <ul class="nav-links">
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#dogs">Adopt</a></li>
+      <li><a href="#involve">Get Involved</a></li>
+      <li><a href="#events">Events</a></li>
+    </ul>
+    <a href="#cta" class="btn-primary">Adopt Now →</a>
+    <div class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#mission" onclick="closeMobile()">Mission</a>
+    <a href="#dogs"    onclick="closeMobile()">Adopt</a>
+    <a href="#involve" onclick="closeMobile()">Get Involved</a>
+    <a href="#events"  onclick="closeMobile()">Events</a>
+    <a href="#cta"     onclick="closeMobile()">Donate</a>
+  </div>
+
+  <!-- ── HERO ──────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <p class="label">Fort Wayne, Indiana &nbsp;/&nbsp; Est. 2016</p>
+      </div>
+      <div class="hero-headline">
+        <span class="h-giant">Rescue.</span>
+        <span class="h-giant">Advocate.</span>
+        <span class="h-giant h-orange">Love.</span>
+      </div>
+      <div class="hero-bottom">
+        <p class="hero-sub">
+          Northern Indiana's only dedicated pit bull rescue and advocacy organization. We fight for the dogs most people have already given up on — and we're winning.
+        </p>
+        <div class="hero-ctas">
+          <a href="#dogs"    class="btn-primary">Meet Our Dogs →</a>
+          <a href="#involve" class="btn-outline">Start Fostering →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero-scroll-bar"></div>
+    </div>
+  </section>
+
+  <!-- ── MARQUEE ────────────────────────────────────────────────── -->
+  <div class="marquee-wrap" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Rescue <span class="sep">✦</span></span>
+      <span class="marquee-item">Advocate <span class="sep">✦</span></span>
+      <span class="marquee-item">Foster <span class="sep">✦</span></span>
+      <span class="marquee-item">Adopt <span class="sep">✦</span></span>
+      <span class="marquee-item">Protect <span class="sep">✦</span></span>
+      <span class="marquee-item">Educate <span class="sep">✦</span></span>
+      <span class="marquee-item">Fight BSL <span class="sep">✦</span></span>
+      <span class="marquee-item">Save Lives <span class="sep">✦</span></span>
+      <span class="marquee-item">Rescue <span class="sep">✦</span></span>
+      <span class="marquee-item">Advocate <span class="sep">✦</span></span>
+      <span class="marquee-item">Foster <span class="sep">✦</span></span>
+      <span class="marquee-item">Adopt <span class="sep">✦</span></span>
+      <span class="marquee-item">Protect <span class="sep">✦</span></span>
+      <span class="marquee-item">Educate <span class="sep">✦</span></span>
+      <span class="marquee-item">Fight BSL <span class="sep">✦</span></span>
+      <span class="marquee-item">Save Lives <span class="sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ── MISSION ────────────────────────────────────────────────── -->
+  <section id="mission">
+    <div class="mission-photo" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy" />
+    </div>
+    <div class="container">
+      <div class="mission-content">
+        <p class="label fu">001 — The Cause</p>
+        <div class="mission-hl fu">
+          <span class="h-giant">Not just</span>
+          <span class="h-serif"><em>another</em></span>
+          <span class="h-giant">Rescue.</span>
+        </div>
+        <p class="mission-body fu">
+          The Fort Wayne Pit Bull Coalition exists for one reason: Pit Bull type dogs in Northern Indiana need a real advocate. Not a feel-good charity — a relentless, community-rooted force that changes how this city sees these dogs. We rescue. We educate. We place. We fight BSL. We do not stop.
+        </p>
+        <div class="mission-stats fu">
+          <div class="mstat">
+            <div class="n" data-target="500">0</div>
+            <div class="l">Dogs Rescued</div>
+          </div>
+          <div class="mstat">
+            <div class="n" data-target="8">0</div>
+            <div class="l">Years Serving</div>
+          </div>
+          <div class="mstat">
+            <div class="n" data-target="350">0</div>
+            <div class="l">Families United</div>
+          </div>
+        </div>
+        <a href="#pillars" class="btn-outline fu">How We Do It →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── THREE PILLARS ────────────────────────────────────────── -->
+  <section id="pillars">
+    <div class="container">
+      <div class="pillars-top">
+        <div class="pillars-hl fu">
+          <p class="label" style="margin-bottom:1.25rem;">002 — How We Fight</p>
+          <span class="h-giant">Built on three</span>
+          <span class="h-serif"><em>pillars.</em></span>
+          <span class="h-giant">Done right.</span>
+        </div>
+        <div class="pillars-index fu">
+          <span><span class="dot"></span> 01 — Rescue</span>
+          <span><span class="dot"></span> 02 — Advocate</span>
+          <span><span class="dot"></span> 03 — Foster</span>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar fu">
+          <div class="pillar-img">
+            <span class="pillar-num">/01</span>
+            <img src="https://images.unsplash.com/photo-1606324465735-fb4ff86e598e?auto=format&fit=crop&w=800&q=80" alt="Rescue operations" loading="lazy" />
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-title"><span class="acc">Rescue</span> Them.</div>
+            <p class="pillar-desc">We pull dogs from high-kill situations, owner surrenders, and neglect cases across Northern Indiana before the clock runs out. Speed saves lives. We answer the call 24 hours a day.</p>
+            <ul class="pillar-list">
+              <li>24/7 rescue response network</li>
+              <li>High-kill shelter partnerships</li>
+              <li>Emergency medical care fund</li>
+              <li>Multi-county transport coordination</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pillar fu">
+          <div class="pillar-img">
+            <span class="pillar-num">/02</span>
+            <img src="https://images.unsplash.com/photo-1698160484681-f3d55c3105e3?auto=format&fit=crop&w=800&q=80" alt="Advocacy" loading="lazy" />
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-title"><span class="acc">Advocate</span> Hard.</div>
+            <p class="pillar-desc">Breed-specific legislation kills innocent dogs. We fight BSL at city hall, in schools, and in the streets. Every mind we change is a life saved — and we track both outcomes relentlessly.</p>
+            <ul class="pillar-list">
+              <li>Active BSL opposition campaigns</li>
+              <li>School + community education</li>
+              <li>Media and policy advocacy</li>
+              <li>Municipal partnership programs</li>
+            </ul>
+          </div>
+        </div>
+        <div class="pillar fu">
+          <div class="pillar-img">
+            <span class="pillar-num">/03</span>
+            <img src="https://images.unsplash.com/photo-1589491047382-98b88e95ab20?auto=format&fit=crop&w=800&q=80" alt="Foster program" loading="lazy" />
+          </div>
+          <div class="pillar-body">
+            <div class="pillar-title"><span class="acc">Foster</span> Love.</div>
+            <p class="pillar-desc">Fosters are the heartbeat of FWPBC. Every dog in our care lives in a home — not a kennel. You provide the couch; we cover everything else. Food, vet bills, transport, and 24/7 support.</p>
+            <ul class="pillar-list">
+              <li>All supplies + food covered free</li>
+              <li>Full veterinary care at no cost</li>
+              <li>24/7 foster support hotline</li>
+              <li>Short-term options (2+ weeks)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ────────────────────────────────────────────────── -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-cell fu">
+          <div class="stat-n"><span class="counter" data-target="500">0</span><span class="sfx">+</span></div>
+          <div class="stat-lbl">Dogs Rescued</div>
+        </div>
+        <div class="stat-cell fu">
+          <div class="stat-n"><span class="counter" data-target="8">0</span><span class="sfx">+</span></div>
+          <div class="stat-lbl">Years Serving Fort Wayne</div>
+        </div>
+        <div class="stat-cell fu">
+          <div class="stat-n"><span class="counter" data-target="350">0</span><span class="sfx">+</span></div>
+          <div class="stat-lbl">Families United</div>
+        </div>
+        <div class="stat-cell fu">
+          <div class="stat-n"><span class="counter" data-target="50">0</span><span class="sfx">+</span></div>
+          <div class="stat-lbl">Active Volunteers</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── IMPACT STORIES ────────────────────────────────────────── -->
+  <section id="stories">
+    <div class="container">
+      <div class="stories-hl fu">
+        <p class="label" style="justify-content:center; margin-bottom:1.5rem;">003 — Real Impact</p>
+        <span class="h-giant" style="font-size: clamp(3rem, 6vw, 6rem); display:block;">They said</span>
+        <span class="h-serif" style="font-size: clamp(2.5rem, 5vw, 5rem); display:block;"><em>it couldn't be done.</em></span>
+      </div>
+      <div class="quotes-grid">
+        <div class="quote-card fu">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">I fostered for one weekend. Two years later, she's still on my couch. Best decision of my entire life.</p>
+          <p class="quote-by">— Sarah M., Fort Wayne</p>
+          <p class="quote-dog">Foster turned adopter · Dog: Rosie, 3yr pit mix</p>
+        </div>
+        <div class="quote-card fu">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">FWPBC came to our neighborhood meetings and actually changed minds. These dogs deserve better — and now our city sees that.</p>
+          <p class="quote-by">— Marcus T., Community Leader</p>
+          <p class="quote-dog">Volunteer advocate · 3 years with FWPBC</p>
+        </div>
+        <div class="quote-card fu">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">We adopted Zeus six months ago. He's the most loyal, gentle dog we've ever had. I can't believe he was almost out of time.</p>
+          <p class="quote-by">— The Kowalski Family</p>
+          <p class="quote-dog">Adopted through FWPBC · January 2025</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── DOGS ──────────────────────────────────────────────────── -->
+  <section id="dogs">
+    <div class="container">
+      <div class="dogs-header fu">
+        <p class="label" style="margin-bottom:1.5rem;">004 — Available Now</p>
+        <span class="h-giant">They have names.</span>
+        <span class="h-serif"><em>They have stories.</em></span>
+        <div class="dogs-meta">
+          <p>All dogs are spayed/neutered, vaccinated, microchipped, and living in loving foster homes — right now, waiting for you.</p>
+          <a href="#cta" class="btn-outline">See All Dogs →</a>
+        </div>
+      </div>
+
+      <div class="dogs-grid">
+        <div class="dog-card fu">
+          <div class="dog-img-wrap">
+            <div class="dog-age-tag">2 yrs · Female</div>
+            <div class="dog-available" title="Available now"></div>
+            <img src="https://images.unsplash.com/photo-1550450888-a1ad510ccacc?auto=format&fit=crop&w=600&q=80" alt="Luna" loading="lazy" />
+          </div>
+          <div class="dog-info">
+            <div class="dog-name">Luna</div>
+            <div class="dog-breed">Pit Bull Mix · Spayed</div>
+            <p class="dog-desc">A social butterfly who loves everyone she meets. Great with kids, great with dogs. She's been waiting 4 months.</p>
+            <span class="dog-cta">Meet Me →</span>
+          </div>
+        </div>
+        <div class="dog-card fu">
+          <div class="dog-img-wrap">
+            <div class="dog-age-tag">3 yrs · Male</div>
+            <div class="dog-available" title="Available now"></div>
+            <img src="https://images.unsplash.com/photo-1655163532196-6e08334ba145?auto=format&fit=crop&w=600&q=80" alt="Thor" loading="lazy" />
+          </div>
+          <div class="dog-info">
+            <div class="dog-name">Thor</div>
+            <div class="dog-breed">American Pit Bull · Neutered</div>
+            <p class="dog-desc">Big, gentle, absolutely devoted. Loves hiking, fetch, and couch time. He needs an active family to match.</p>
+            <span class="dog-cta">Meet Me →</span>
+          </div>
+        </div>
+        <div class="dog-card fu">
+          <div class="dog-img-wrap">
+            <div class="dog-age-tag">1 yr · Female</div>
+            <div class="dog-available" title="Available now"></div>
+            <img src="https://images.unsplash.com/photo-1571868094976-6af3b50b43bc?auto=format&fit=crop&w=600&q=80" alt="Bella" loading="lazy" />
+          </div>
+          <div class="dog-info">
+            <div class="dog-name">Bella</div>
+            <div class="dog-breed">Staffy Mix · Spayed</div>
+            <p class="dog-desc">Young, quick learner, boundless love to give. She wants nothing more than to impress the people in her life.</p>
+            <span class="dog-cta">Meet Me →</span>
+          </div>
+        </div>
+        <div class="dog-card fu">
+          <div class="dog-img-wrap">
+            <div class="dog-age-tag">2 yrs · Male</div>
+            <div class="dog-available" title="Available now"></div>
+            <img src="https://images.unsplash.com/photo-1477973770766-6228305816df?auto=format&fit=crop&w=600&q=80" alt="Zeus" loading="lazy" />
+          </div>
+          <div class="dog-info">
+            <div class="dog-name">Zeus</div>
+            <div class="dog-breed">Pit Bull Mix · Neutered</div>
+            <p class="dog-desc">Highly intelligent, endlessly motivated. Give him a purpose and a direction — he will absolutely change your life.</p>
+            <span class="dog-cta">Meet Me →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dogs-footer fu">
+        <a href="https://fwpitbullcoalition.org/adopt" class="btn-primary">View All Available Dogs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INVOLVEMENT ────────────────────────────────────────────── -->
+  <section id="involve">
+    <div class="container">
+      <div class="involve-top">
+        <p class="label fu" style="margin-bottom:1.25rem;">005 — Get Involved</p>
+        <div class="fu">
+          <span class="h-giant">Three ways</span>
+          <span class="h-serif"><em>to change a life.</em></span>
+        </div>
+        <p class="involve-sub fu">
+          You don't need to do everything. Pick one way in and own it. Every contribution moves the needle for dogs who can't speak for themselves.
+        </p>
+      </div>
+
+      <div class="tiers-grid">
+        <div class="tier fu">
+          <div class="tier-flag">Way 01</div>
+          <div class="tier-name">Foster</div>
+          <div class="tier-ask">Free <span class="unit">/ everything covered</span></div>
+          <p class="tier-pitch">The most impactful thing you can do for a dog right now — open your home. No experience required.</p>
+          <ul class="tier-list">
+            <li>All food + supplies provided at no cost</li>
+            <li>Complete vet care — you pay zero</li>
+            <li>24/7 support from our foster team</li>
+            <li>Training guidance included</li>
+            <li>Short-term options available (2 weeks+)</li>
+            <li>Fall in love? You can adopt them.</li>
+          </ul>
+          <a href="https://fwpitbullcoalition.org/foster" class="btn-outline">Become a Foster →</a>
+        </div>
+        <div class="tier featured fu">
+          <div class="tier-flag">Way 02 <span class="badge">Most Needed</span></div>
+          <div class="tier-name">Volunteer</div>
+          <div class="tier-ask">2–4 <span class="unit">hrs / week</span></div>
+          <p class="tier-pitch">Events, transport, social media, outreach — there is a role for every skill set and schedule.</p>
+          <ul class="tier-list">
+            <li>Event setup + day-of coordination</li>
+            <li>Dog transport runs (vet, fosters)</li>
+            <li>Social media content creation</li>
+            <li>Community education outreach</li>
+            <li>Foster check-in support</li>
+            <li>Fundraising campaign support</li>
+          </ul>
+          <a href="https://fwpitbullcoalition.org/volunteer" class="btn-primary">Join the Team →</a>
+        </div>
+        <div class="tier fu">
+          <div class="tier-flag">Way 03</div>
+          <div class="tier-name">Donate</div>
+          <div class="tier-ask">$25<span class="unit">+ / month</span></div>
+          <p class="tier-pitch">Every dollar goes directly to a dog's vet bill, food, or rescue transport. No overhead nonsense.</p>
+          <ul class="tier-list">
+            <li>100% of funds to direct dog care</li>
+            <li>Fully tax-deductible (501c3)</li>
+            <li>Monthly impact updates by email</li>
+            <li>Named sponsorship option for a dog</li>
+            <li>One-time and recurring both welcome</li>
+            <li>Corporate matching accepted</li>
+          </ul>
+          <a href="https://fwpitbullcoalition.org/donate" class="btn-outline">Donate Now →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EVENTS ─────────────────────────────────────────────────── -->
+  <section id="events">
+    <div class="container">
+      <div class="events-hl">
+        <p class="label fu" style="margin-bottom:1.25rem;">006 — Community</p>
+        <div class="fu">
+          <span class="h-giant">What's happening</span>
+          <span class="h-serif"><em>right now.</em></span>
+        </div>
+      </div>
+
+      <div class="events-layout">
+        <div class="event-hero">
+          <div class="event-hero-bg" aria-hidden="true"></div>
+          <div class="event-hero-fade" aria-hidden="true"></div>
+          <div class="event-hero-content">
+            <span class="event-tag">Annual Celebration · 10 Years</span>
+            <div class="event-hero-title">Pits in the Park<br/>10th Anniversary</div>
+            <div class="event-hero-meta">August 16, 2025 &nbsp;·&nbsp; Franke Park, Fort Wayne IN</div>
+            <p class="event-hero-desc">A full day of families, food, vendor booths, live demos, adoptable dogs, and pit bulls proving every stereotype wrong. Our biggest event in a decade — don't miss it.</p>
+            <div class="event-ctas">
+              <a href="#cta" class="btn-primary">Get Tickets →</a>
+              <a href="#" class="btn-outline">All Events →</a>
+            </div>
+          </div>
+        </div>
+        <div class="event-list">
+          <div class="event-item fu">
+            <div class="event-date">Jun 07</div>
+            <div class="event-name">Adoption Drive — Petco South</div>
+            <div class="event-where">10am–4pm · Petco on Lima Rd, Fort Wayne</div>
+          </div>
+          <div class="event-item fu">
+            <div class="event-date">Jun 21</div>
+            <div class="event-name">Foster Orientation — Summer Cohort</div>
+            <div class="event-where">6:30pm · Virtual + In-Person Option</div>
+          </div>
+          <div class="event-item fu">
+            <div class="event-date">Jul 12</div>
+            <div class="event-name">Paws &amp; Pints Fundraiser</div>
+            <div class="event-where">7pm · Summit City Brewerks, Fort Wayne</div>
+          </div>
+          <div class="event-item fu">
+            <div class="event-date">Jul 26</div>
+            <div class="event-name">Community Dog Walk — Lakeside Park</div>
+            <div class="event-where">9am · Lakeside Park, Fort Wayne</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── URGENCY CTA ─────────────────────────────────────────────── -->
+  <section id="cta">
+    <div class="cta-inner">
+      <p class="label fu" style="justify-content:center;">007 — The Ask</p>
+      <div class="cta-hl fu">
+        <span class="h-giant">Every day</span>
+        <span class="h-serif"><em>a dog waits.</em></span>
+        <span class="h-giant h-orange">Don't.</span>
+      </div>
+      <p class="cta-body fu">
+        Pit bulls are the most euthanized breed in American shelters. The wait list isn't for puppies at a pet store — these are dogs out of time. Fort Wayne has the power to change that. You are Fort Wayne.
+      </p>
+      <div class="cta-btns fu">
+        <a href="https://fwpitbullcoalition.org/adopt"    class="btn-primary">Adopt a Dog →</a>
+        <a href="https://fwpitbullcoalition.org/foster"   class="btn-outline">Become a Foster →</a>
+        <a href="https://fwpitbullcoalition.org/donate"   class="btn-outline">Donate Now →</a>
+      </div>
+      <p class="cta-note fu">
+        <span class="o">→</span> &nbsp; 47 dogs currently in foster care waiting for their forever home
+      </p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-cols">
+      <div>
+        <div class="footer-brand-name">FWPBC<span class="dot">.</span></div>
+        <p class="footer-tagline">Fort Wayne Pit Bull Coalition — Northern Indiana's pit bull rescue and advocacy organization. Saving lives since 2016.</p>
+        <a href="https://fwpitbullcoalition.org/donate" class="btn-primary">Donate →</a>
+      </div>
+      <div>
+        <div class="footer-col-title">Explore</div>
+        <ul class="footer-list">
+          <li><a href="#mission">Our Mission</a></li>
+          <li><a href="#pillars">How We Help</a></li>
+          <li><a href="#dogs">Adopt a Dog</a></li>
+          <li><a href="#involve">Volunteer</a></li>
+          <li><a href="#events">Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Get Involved</div>
+        <ul class="footer-list">
+          <li><a href="#">Foster Application</a></li>
+          <li><a href="#">Volunteer Signup</a></li>
+          <li><a href="#">Adoption Process</a></li>
+          <li><a href="#">Monthly Giving</a></li>
+          <li><a href="#">Corporate Sponsors</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-list">
+          <li><a href="mailto:info@fwpitbullcoalition.org">info@fwpitbullcoalition.org</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Fort Wayne, Indiana</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Fort Wayne Pit Bull Coalition &nbsp;·&nbsp; 501(c)(3) Nonprofit &nbsp;·&nbsp; <a href="https://sweetdreamsstudios.com">Site by Sweet Dreams Studios</a></p>
+      <p class="footer-copy">Saving lives in Northern Indiana since 2016</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── NAV SCROLL ────────────────────────────────────────────────
+    // ── URGENCY STRIP ─────────────────────────────────────────────
+    const strip = document.getElementById('urgency-strip');
+    const nav   = document.getElementById('navbar');
+    document.getElementById('urgency-strip-close').addEventListener('click', () => {
+      strip.classList.add('hidden');
+      nav.style.top = '0';
+    });
+
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    }, { passive: true });
+
+    // ── MOBILE NAV ────────────────────────────────────────────────
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    function closeMobile() { mobileMenu.classList.remove('open'); }
+
+    // ── COUNTER ANIMATION ─────────────────────────────────────────
+    function runCounter(el) {
+      if (el.dataset.counted) return;
+      el.dataset.counted = '1';
+      const target = +el.dataset.target;
+      const duration = 2000;
+      const steps = 60;
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        const eased = 1 - Math.pow(1 - step / steps, 3);
+        el.textContent = Math.round(target * eased).toLocaleString();
+        if (step >= steps) { el.textContent = target.toLocaleString(); clearInterval(timer); }
+      }, duration / steps);
+      const cell = el.closest('.stat-cell');
+      if (cell) cell.classList.add('fired');
+    }
+
+    // ── INTERSECTION OBSERVER ─────────────────────────────────────
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('on');
+        const counter = e.target.querySelector('.counter');
+        if (counter) runCounter(counter);
+        // mission stats
+        if (e.target.classList.contains('mission-stats') || e.target.classList.contains('mstat')) {
+          e.target.querySelectorAll('[data-target]').forEach(runCounter);
+        }
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fu, .stat-cell').forEach(el => io.observe(el));
+
+    // Also fire mission stats when the mission section scrolls in
+    const missionStats = document.querySelector('.mission-stats');
+    if (missionStats) {
+      const mio = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) {
+          missionStats.querySelectorAll('[data-target]').forEach(runCounter);
+          mio.disconnect();
+        }
+      }, { threshold: 0.3 });
+      mio.observe(missionStats);
+    }
+
+    // ── ACTIVE NAV LINK ───────────────────────────────────────────
+    const sections = document.querySelectorAll('section[id]');
+    const links = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let cur = '';
+      sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+      links.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+      });
+    }, { passive: true });
+
+    // ── SMOOTH SCROLL ─────────────────────────────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      });
+    });
+  </script>
+</body>
+</html>
